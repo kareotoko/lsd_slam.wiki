@@ -2,8 +2,8 @@
 Here we write our step to implement LSD-SLAM for ROS Kinetic on Ubuntu 16.04 (Xenial) forked from [Kevin-George](https://github.com/kevin-george/lsd_slam).
 
 ### More Information: 
-* **[http://vision.in.tum.de/lsdslam](http://vision.in.tum.de/lsdslam).
-* **Original code: [LSD-SLAM](https://github.com/tum-vision/lsd_slam)
+* ** [http://vision.in.tum.de/lsdslam](http://vision.in.tum.de/lsdslam).
+* ** Original code: [LSD-SLAM](https://github.com/tum-vision/lsd_slam)
 
 # 1. ROS Kinetic
 Installation and Setup
