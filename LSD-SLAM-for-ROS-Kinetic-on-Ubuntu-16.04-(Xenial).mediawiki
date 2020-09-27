@@ -1,5 +1,5 @@
 # LSD-SLAM: Large-Scale Direct Monocular SLAM
-Here we write our step to implement LSD-SLAM for ROS Kinetic on Ubuntu 16.04 (Xenial) forked from [Kevin-George](https://github.com/kevin-george/lsd_slam).
+We are implementing LSD-SLAM using ROS Kinetic and Ubuntu 16.04 (xenial). It has been tested on original Ubuntu xenial or on Docker with Ubuntu xenial image.
 
 ### More Information: 
 * [http://vision.in.tum.de/lsdslam](http://vision.in.tum.de/lsdslam).
