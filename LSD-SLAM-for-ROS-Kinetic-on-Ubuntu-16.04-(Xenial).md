@@ -13,7 +13,7 @@ We are implementing **LSD-SLAM** using **ROS Kinetic** and **Ubuntu 16.04** (xen
 #### 1. ROS Kinetic Installation and Setup
 
 Setup your computer to accept software from packages.ros.org
-> $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+> $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu (lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 
 - When install on Docker of Ubuntu 16.04, use below and without "sudo" for all steps
 > $ sh -c 'echo "deb http://packages.ros.org/ros/ubuntu xenial main" > /etc/apt/sources.list.d/ros-latest.list'
@@ -32,22 +32,29 @@ Install rosdep and other dependencies
 
 Initialize rosdep and update
 > $ sudo rosdep init
+
 > $ rosdep update
 
 Setup environment
 > $ echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+
 > $ source ~/.bashrc
 
 #### 2. LSD-SLAM
 Install and setup dependencies
 > $ sudo apt install libsuitesparse-dev libqglviewer-dev-qt4 ros-kinetic-libg2o  ros-kinetic-opencv3
+
 > $ sudo ln -s /usr/lib/x86_64-linux-gnu/libQGLViewer-qt4.so /usr/lib/x86_64-linux-gnu/libQGLViewer.so
 
 Create directory, clone and build LSD-SLAM
 > $ mkdir -p ros_kinetic_ws/src
+
 > $ cd ros_kinetic_ws/src
+
 > $ git clone https://github.com/kareotoko/lsd_slam.git lsd_slam
+
 > $ cd ..
+
 > $ catkin_make
 
 #### 3. Usage on Dataset LSD-SLAM
