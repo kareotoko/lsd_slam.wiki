@@ -13,10 +13,14 @@
 
 `RUN apt-get update && apt-get install -y x11-apps`
 
+`RUN useradd -md /home/cellid -s /bin/sh cellid`
+
+`RUN passwd -u -d cellid`
+
+`RUN usermod -aG sudo cellid`
+
 `#RUN rosdep init`
-
 `#RUN rosdep update`
-
+`RUN mkdir -p ros_kinetic_ws/src`
 `#RUN echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
-
 `#RUN source ~/.bashrc`
