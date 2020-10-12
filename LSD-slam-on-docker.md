@@ -62,6 +62,16 @@
 
 `unzip LSD_room.bag.zip`
 
+- install mesa and xserver
+
+`apt-get install -y mesa-utils xserver-xorg-video-all`
+
+- start Xquartz
+
+- run command: 
+
+xhost + ${hostname} && export HOSTNAME=`hostname`
+
 # 5. Usage on Dataset LSD-SLAM
 ### Prepare three additional terminal, on each:
 `docker exec -it -e DISPLAY=host.docker.internal:0 <container> bash`
@@ -70,7 +80,7 @@
 
 `bash`
 
-`cd lsd_slam/ros_kinetic_ws`
+`cd ros_kinetic_ws`
 
 - Setup environment
 > `source ~/ros_kinetic_ws/devel/setup.bash`
