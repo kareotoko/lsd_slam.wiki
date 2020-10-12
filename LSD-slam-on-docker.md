@@ -53,3 +53,20 @@
 `cd ..`
 
 `catkin_make`
+
+- Download sample dataset `LSD_room.bag`
+
+`curl http://vmcremers8.informatik.tu-muenchen.de/lsd/LSD_room.bag.zip  -O -J -L`
+
+# 5. Usage on Dataset LSD-SLAM
+Setup environment
+> `source ~/ros_kinetic_ws/devel/setup.bash`
+
+Open in four separated terminals:
+> $ `roscore`
+
+> $ `rosrun lsd_slam_viewer viewer`
+
+> $ `rosrun lsd_slam_core live_slam image:=/image_raw camera_info:=/camera_info`
+
+> $ `rosbag play LSD_room.bag`
