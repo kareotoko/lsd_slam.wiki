@@ -58,11 +58,24 @@
 
 `curl http://vmcremers8.informatik.tu-muenchen.de/lsd/LSD_room.bag.zip  -O -J -L`
 
+- Unzip 
+
+`unzip LSD_room.bag.zip`
+
 # 5. Usage on Dataset LSD-SLAM
-Setup environment
+### Prepare three additional terminal, on each:
+`docker exec -it -e DISPLAY=host.docker.internal:0 <container> bash`
+
+`su - cellid`
+
+`bash`
+
+`cd lsd_slam/ros_kinetic_ws`
+
+- Setup environment
 > `source ~/ros_kinetic_ws/devel/setup.bash`
 
-Open in four separated terminals:
+- Four separated terminals:
 > $ `roscore`
 
 > $ `rosrun lsd_slam_viewer viewer`
