@@ -19,8 +19,37 @@
 
 `RUN usermod -aG sudo cellid`
 
-`#RUN rosdep init`
-`#RUN rosdep update`
-`RUN mkdir -p ros_kinetic_ws/src`
-`#RUN echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
-`#RUN source ~/.bashrc`
+# 2. Build an image
+`docker build -t lsdslam-tes`
+
+# 3. Run a container
+`docker run -it -e DISPLAY=host.docker.internal:0 --net host -v /tmp/.X11-unix:/tmp/.X11-unix:rw --privileged -v /Users/higgs/.Xauthority:/home/cellid/.Xauthority lsdslam-tes`
+
+# 4. Install lsd slam
+`sudo rosdep init`
+
+`rosdep update`
+
+`sudo chown -R cellid:cellid /home/cellid`
+
+`echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
+
+`source ~/.bashrc`
+
+- Install and setup dependencies
+
+`sudo apt install -y libsuitesparse-dev libqglviewer-dev-qt4 ros-kinetic-libg2o ros-kinetic-opencv3`
+
+`sudo ln -s /usr/lib/x86_64-linux-gnu/libQGLViewer-qt4.so /usr/lib/x86_64-linux-gnu/libQGLViewer.so`
+
+- Create directory, clone and build LSD-SLAM
+
+`mkdir -p ros_kinetic_ws/src`
+
+`cd ros_kinetic_ws/src`
+
+`git clone https://github.com/kareotoko/lsd_slam.git lsd_slam`
+
+`cd ..`
+
+`catkin_make`
